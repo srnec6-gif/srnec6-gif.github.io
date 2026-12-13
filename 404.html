@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRŠÍ</title>
+</head>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1d3b2a;font-family:sans-serif;text-align:center">
+<main>
+<h1 style="color:#fff8ee;font-size:42px;margin:0 0 12px">PRŠÍ</h1>
+<a id="go" style="display:inline-block;background:#25D366;color:#08301a;text-decoration:none;font-weight:800;font-size:24px;padding:18px 32px;border-radius:16px">Spustit hru</a>
+</main>
+<script>
+(function () {
+  var parts = location.pathname.split('/').filter(Boolean);
+  var i = parts.indexOf('j');
+  if (i < 0 || parts.length < i + 4) return;
+  var target = 'prsi://' + parts[i + 1] + ':' + parts[i + 2] + '/' + parts[i + 3];
+  if (parts.length > i + 4) target += '/' + parts[i + 4];
+  var go = document.getElementById('go');
+  go.href = target;
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
